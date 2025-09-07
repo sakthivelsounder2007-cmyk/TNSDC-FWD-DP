@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web Video Editor</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+    }
+    .editor {
+      max-width: 800px;
+      margin: auto;
+    }
+    video {
+      width: 100%;
+      max-height: 400px;
+      margin-bottom: 10px;
+      border-radius: 10px;
+      background: #000;
+    }
+    .controls {
+      margin: 15px 0;
+    }
+    input[type="range"] {
+      width: 80%;
+    }
+    button {
+      padding: 10px 15px;
+      margin: 5px;
+      border: none;
+      border-radius: 6px;
+      background: #00aaff;
+      color: #fff;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    button:hover {
+      background: #0088cc;
+    }
+    .filters {
+      margin: 15px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="editor">
+    <h1>🎬 Web Video Editor</h1>
+    <input type="file" id="upload" accept="video/*"><br><br>
+    
+    <video id="video" controls></video>
+    
+    <div class="controls">
+      <button onclick="playPause()">▶️ Play / ⏸ Pause</button>
+      <button onclick="trimVideo()">✂️ Trim</button>
+      <button onclick="downloadVideo()">💾 Download</button>
+    </div>
+
+    <div>
+      <label>Trim Start:</label>
+      <input type="range" id="start" min="0" max="100" value="0">
+      <span id="startTime">0s</span><br>
+      <label>Trim End:</label>
+      <input type="range" id="end" min="0" max="100" value="100">
+      <span id="endTime">100%</span>
+    </div>
+
+    <div class="filters">
+      <label>Filter:</label>
+      <select id="filter" onchange="applyFilter()">
+        <option value="none">None</option>
+        <option value="grayscale(100%)">Grayscale</option>
+        <option value="brightness(150%)">Bright</option>
+        <option value="contrast(200%)">High Contrast</option>
+      </select>
+    </div>
+  </div>
+
+  <script>
+    const video = document.getElementById("video");
+    const upload = document.getElementById("upload");
+    const start = document.getElementById("start");
+    const end = document.getElementById("end");
+    const startTime = document.getElementById("startTime");
+    const endTime = document.getElementById("endTime");
+
+    upload.addEventListener("change", function() {
+      const file = upload.files[0];
+      if (file) {
+        video.src = URL.createObjectURL(file);
+      }
+    });
+
+    function playPause() {
+      if (video.paused) {
+        video.play();
+      } else {
+        video.pause();
+      }
+    }
+
+    start.addEventListener("input", () => {
+      startTime.textContent = start.value + "s";
+    });
+
+    end.addEventListener("input", () => {
+      endTime.textContent = end.value + "%";
+    });
+
+    function trimVideo() {
+      alert("Trim function here – needs server-side (FFmpeg) to process.");
+    }
+
+    function applyFilter() {
+      const filter = document.getElementById("filter").value;
+      video.style.filter = filter;
+    }
+
+    function downloadVideo() {
+      alert("Downloading edited video requires advanced JS/FFmpeg backend.");
+    }
+  </script>
+</body>
+</html>
